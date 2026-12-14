@@ -1,0 +1,28 @@
+services:
+  pagescms:
+    build: .
+    restart: unless-stopped
+    init: true
+    expose:
+      - "3000"
+    environment:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?Set your public HTTPS URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set your authentication secret}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      CRYPTO_KEY: ${CRYPTO_KEY:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_NAME: ${GITHUB_APP_NAME:-}
+      GITHUB_APP_CLIENT_ID: ${GITHUB_APP_CLIENT_ID:-}
+      GITHUB_APP_CLIENT_SECRET: ${GITHUB_APP_CLIENT_SECRET:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      GITHUB_APP_WEBHOOK_SECRET: ${GITHUB_APP_WEBHOOK_SECRET:-}
+    volumes:
+      - pagescms-data:/var/lib/pagescms
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+volumes:
+  pagescms-data:

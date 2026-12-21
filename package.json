@@ -15,7 +15,7 @@
     "start": "pagescms start"
   },
   "dependencies": {
-    "pagescms": "3.2.0",
+    "pagescms": "3.4.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
